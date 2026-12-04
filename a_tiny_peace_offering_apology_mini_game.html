@@ -1,0 +1,1409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Tiny Peace Offering 💌</title>
+
+  <!-- Google Fonts: Quicksand & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Quicksand', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            blush: {
+              50: '#FFF5F7',
+              100: '#FFE4EC',
+              200: '#FFC2D4',
+              300: '#FF94B2',
+              400: '#FB6F92',
+              500: '#E84A7F',
+            },
+            cream: '#FFFBF5',
+            lavender: {
+              100: '#F3EEFF',
+              200: '#E2D6FF',
+              300: '#C8B6FF',
+            },
+            peach: {
+              100: '#FFF0E6',
+              200: '#FFD6BA',
+              300: '#FFB5A7',
+            },
+            cocoa: '#5C4742',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- QRCode.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- html2canvas CDN for Certificate Screenshot -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(155deg, #FFFBF5 0%, #FFE4EC 48%, #F3EEFF 100%);
+      color: #5C4742;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Quicksand', sans-serif;
+    }
+
+    /* Glassmorphic Card */
+    .pastel-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 36px rgba(232, 74, 127, 0.12), 0 4px 12px rgba(92, 71, 66, 0.05);
+    }
+
+    /* Cozy 3D-style Pill Button */
+    .btn-primary {
+      background: linear-gradient(135deg, #FB6F92 0%, #FF94B2 100%);
+      color: white;
+      box-shadow: 0 6px 0 #D84B72, 0 10px 20px rgba(251, 111, 146, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #D84B72, 0 4px 10px rgba(251, 111, 146, 0.25);
+    }
+
+    .btn-secondary {
+      background: #FFF0E6;
+      color: #5C4742;
+      border: 2px solid #FFD6BA;
+      box-shadow: 0 4px 0 #F4B998;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-secondary:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #F4B998;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #1EBE5D 100%);
+      color: white;
+      box-shadow: 0 5px 0 #128C7E, 0 10px 20px rgba(37, 211, 102, 0.3);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-whatsapp:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 #128C7E, 0 4px 10px rgba(37, 211, 102, 0.25);
+    }
+
+    /* Floating Background Decorations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bob {
+      animation: gentleBob 3.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s ease-in-out infinite;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .screen.hidden-screen {
+      display: none;
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .screen.active-screen {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pop-the-Sorrys Bubbles */
+    .sorry-bubble {
+      position: absolute;
+      bottom: -90px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: manipulation;
+      box-shadow: inset -6px -6px 14px rgba(255, 255, 255, 0.7),
+                  inset 6px 6px 14px rgba(255, 255, 255, 0.85),
+                  0 8px 18px rgba(232, 74, 127, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      transition: transform 0.1s ease;
+      will-change: transform;
+    }
+    .sorry-bubble:active {
+      transform: scale(0.9);
+    }
+
+    /* Particle Burst */
+    @keyframes popParticle {
+      0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--tx), var(--ty)) scale(0.2);
+        opacity: 0;
+      }
+    }
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      animation: popParticle 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Quote Toast Pop */
+    @keyframes toastIn {
+      0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .toast-animate {
+      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Certificate Dashed Border */
+    .certificate-inner {
+      border: 2.5px dashed #FF94B2;
+      background: linear-gradient(180deg, #FFFBF5 0%, #FFF5F7 100%);
+    }
+
+    /* QR Container Centering */
+    #qrCodeContainer img,
+    #qrCodeContainer canvas {
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 6px solid #ffffff;
+      box-shadow: 0 6px 18px rgba(92, 71, 66, 0.1);
+    }
+  </style>
+</head>
+<body class="relative flex flex-col items-center justify-center min-h-[100dvh] p-4 select-none">
+
+  <!-- Fullscreen Confetti Canvas (Stage 3) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
+
+  <!-- Subtle Floating Background Sparkles & Hearts -->
+  <div id="bgDecorations" class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <span class="absolute top-[8%] left-[10%] text-2xl opacity-40 animate-float-slow" style="animation-delay: 0s;">✨</span>
+    <span class="absolute top-[18%] right-[12%] text-xl opacity-35 animate-float-slow" style="animation-delay: 1.2s;">🌸</span>
+    <span class="absolute bottom-[20%] left-[8%] text-2xl opacity-35 animate-float-slow" style="animation-delay: 2.1s;">💖</span>
+    <span class="absolute bottom-[12%] right-[10%] text-2xl opacity-40 animate-float-slow" style="animation-delay: 0.7s;">✨</span>
+    <span class="absolute top-[52%] left-[5%] text-lg opacity-30 animate-float-slow" style="animation-delay: 1.8s;">🌷</span>
+    <span class="absolute top-[45%] right-[6%] text-lg opacity-30 animate-float-slow" style="animation-delay: 2.6s;">💌</span>
+  </div>
+
+  <!-- Top Controls Bar -->
+  <div class="fixed top-3 left-3 right-3 z-30 flex items-center justify-between max-w-md mx-auto pointer-events-none">
+    <!-- Sound Mute/Unmute Toggle -->
+    <button id="muteBtn" type="button" aria-label="Toggle Sound"
+      class="pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-sm text-xs font-bold text-cocoa hover:bg-white transition">
+      <span id="muteIcon">🔊</span>
+      <span id="muteLabel" class="hidden sm:inline">Sound On</span>
+    </button>
+
+    <!-- Discreet QR & Customize Button (Welcome Screen) -->
+    <button id="openCustomizeBtn" type="button"
+      class="pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-full bg-white/80 backdrop-blur-md border border-white shadow-sm text-xs font-bold text-cocoa/80 hover:text-blush-500 hover:bg-white transition">
+      <span>📱</span>
+      <span>QR &amp; Customize</span>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 0: WELCOME SCREEN                                  -->
+  <!-- ========================================================= -->
+  <main id="screenWelcome" class="screen active-screen relative z-10 w-full max-w-md flex-col items-center text-center my-auto pt-10 pb-6">
+    <div class="pastel-card rounded-[2rem] p-7 sm:p-8 w-full flex flex-col items-center">
+      <!-- Cute Animated Bear + Envelope SVG -->
+      <div class="w-40 h-40 mb-4 animate-bob">
+        <svg viewBox="0 0 200 200" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Soft Halo -->
+          <circle cx="100" cy="105" r="78" fill="#FFE4EC" opacity="0.7"/>
+          <!-- Bear Ears -->
+          <circle cx="56" cy="58" r="22" fill="#D4A373"/>
+          <circle cx="56" cy="58" r="12" fill="#FFC2D4"/>
+          <circle cx="144" cy="58" r="22" fill="#D4A373"/>
+          <circle cx="144" cy="58" r="12" fill="#FFC2D4"/>
+          <!-- Bear Head -->
+          <ellipse cx="100" cy="96" rx="54" ry="48" fill="#E6B88A"/>
+          <!-- Bear Snout -->
+          <ellipse cx="100" cy="108" rx="20" ry="15" fill="#FFFBF5"/>
+          <ellipse cx="100" cy="103" rx="7" ry="5" fill="#5C4742"/>
+          <!-- Cute Smile -->
+          <path d="M93 111 Q100 118 107 111" stroke="#5C4742" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <!-- Bear Eyes -->
+          <circle cx="78" cy="92" r="5.5" fill="#5C4742"/>
+          <circle cx="76" cy="90" r="2" fill="#FFFFFF"/>
+          <circle cx="122" cy="92" r="5.5" fill="#5C4742"/>
+          <circle cx="120" cy="90" r="2" fill="#FFFFFF"/>
+          <!-- Rosy Cheeks -->
+          <ellipse cx="64" cy="104" rx="9" ry="5.5" fill="#FF94B2" opacity="0.65"/>
+          <ellipse cx="136" cy="104" rx="9" ry="5.5" fill="#FF94B2" opacity="0.65"/>
+          <!-- Envelope held by Bear -->
+          <rect x="58" y="126" width="84" height="52" rx="10" fill="#FFFBF5" stroke="#FB6F92" stroke-width="3.5"/>
+          <path d="M60 130 L100 157 L140 130" stroke="#FB6F92" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Heart Seal -->
+          <path d="M100 164 C100 164 89 156 89 149 C89 145.5 92 143 95 143 C97.5 143 99.2 144.5 100 146.2 C100.8 144.5 102.5 143 105 143 C108 143 111 145.5 111 149 C111 156 100 164 100 164 Z" fill="#FB6F92"/>
+          <!-- Little Paws holding envelope -->
+          <circle cx="62" cy="148" r="11" fill="#E6B88A" stroke="#D4A373" stroke-width="2"/>
+          <circle cx="138" cy="148" r="11" fill="#E6B88A" stroke="#D4A373" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-blush-100 text-blush-500 text-xs font-extrabold tracking-wide uppercase mb-2">
+        Special Delivery 💌
+      </span>
+
+      <h1 class="text-3xl sm:text-4xl font-bold text-cocoa tracking-tight mb-3">
+        A Tiny Peace Offering
+      </h1>
+
+      <p class="text-base sm:text-lg text-cocoa/85 font-semibold leading-relaxed mb-7">
+        Hey <span class="friend-name-display text-blush-500 font-extrabold">my beloved madam</span>, I messed up a little...<br/>
+        <span class="text-sm font-normal text-cocoa/70">Please accept this tiny, slightly goofy apology quest.</span>
+      </p>
+
+      <button id="startGameBtn" type="button"
+        class="btn-primary w-full py-4 px-6 rounded-2xl font-display font-bold text-lg tracking-wide cursor-pointer">
+        Start Peace Offering ✨
+      </button>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 1: STAGE 1 — MINI-GAME ("POP THE SORRYS")          -->
+  <!-- ========================================================= -->
+  <section id="screenGame" class="screen hidden-screen relative z-10 w-full max-w-md flex-col items-center h-[88dvh] max-h-[760px] pt-10">
+    <!-- Top HUD: Forgiveness Meter & Rotating Quote Toast -->
+    <div class="pastel-card rounded-3xl p-4 w-full mb-3 z-20 shrink-0">
+      <div class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-cocoa/75 mb-1.5">
+        <span>Forgiveness Meter 💖</span>
+        <span id="meterPercent" class="text-blush-500 text-sm">0%</span>
+      </div>
+      <div class="w-full h-4 bg-blush-100 rounded-full overflow-hidden p-0.5 border border-blush-200">
+        <div id="meterFill" class="h-full rounded-full bg-gradient-to-r from-blush-300 via-blush-400 to-blush-500 transition-all duration-300 ease-out" style="width: 0%;"></div>
+      </div>
+
+      <!-- Rotating Apology / Cute Quote Toast -->
+      <div id="quoteToastBox" class="mt-3 min-h-[58px] flex items-center justify-center text-center bg-cream/90 rounded-2xl px-3.5 py-2.5 border border-peach-200/70">
+        <p id="quoteToastText" class="text-sm font-bold text-cocoa leading-snug">
+          Tap the floating bubbles to pop my sorrys! 🫧
+        </p>
+      </div>
+    </div>
+
+    <!-- Bubble Playfield -->
+    <div id="bubbleArena" class="relative w-full flex-1 rounded-[2rem] bg-white/40 border-2 border-white/80 shadow-inner overflow-hidden touch-none">
+      <!-- Hint overlay that fades after first pop -->
+      <div id="arenaHint" class="absolute inset-0 flex items-center justify-center pointer-events-none transition-opacity duration-500">
+        <span class="px-4 py-2 rounded-full bg-white/75 text-cocoa/70 text-xs font-bold shadow-sm">
+          Pop 10 bubbles to fill the meter!
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 2: STAGE 2 — "THE BIG QUESTION"                    -->
+  <!-- ========================================================= -->
+  <section id="screenQuestion" class="screen hidden-screen relative z-10 w-full max-w-md flex-col items-center text-center my-auto pt-10 pb-6">
+    <div id="questionCard" class="pastel-card relative rounded-[2rem] p-7 sm:p-8 w-full min-h-[430px] flex flex-col items-center justify-between overflow-hidden">
+      <div class="flex flex-col items-center z-10">
+        <!-- Cute Puppy-Eyes Heart SVG -->
+        <div class="w-28 h-28 mb-3 animate-bob">
+          <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-sm" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 122 C70 122 16 86 16 49 C16 30 31 18 47 18 C58 18 66 25 70 33 C74 25 82 18 93 18 C109 18 124 30 124 49 C124 86 70 122 70 122 Z" fill="#FF94B2" stroke="#FB6F92" stroke-width="4"/>
+            <!-- Sparkly Puppy Eyes -->
+            <circle cx="50" cy="58" r="8" fill="#5C4742"/>
+            <circle cx="47" cy="55" r="3" fill="#FFFFFF"/>
+            <circle cx="53" cy="61" r="1.5" fill="#FFFFFF"/>
+            <circle cx="90" cy="58" r="8" fill="#5C4742"/>
+            <circle cx="87" cy="55" r="3" fill="#FFFFFF"/>
+            <circle cx="93" cy="61" r="1.5" fill="#FFFFFF"/>
+            <!-- Blush -->
+            <ellipse cx="38" cy="70" rx="7" ry="4" fill="#FFE4EC" opacity="0.8"/>
+            <ellipse cx="102" cy="70" rx="7" ry="4" fill="#FFE4EC" opacity="0.8"/>
+            <!-- Tiny Wobbly Smile -->
+            <path d="M62 74 Q70 80 78 74" stroke="#5C4742" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+        <span class="px-3 py-1 rounded-full bg-lavender-100 text-cocoa text-xs font-extrabold uppercase tracking-wide mb-2">
+          Forgiveness Meter: 100% 🎉
+        </span>
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-cocoa leading-tight mb-2">
+          So... are we good now?
+        </h2>
+        <p class="text-base text-cocoa/80 font-semibold">
+          Will you forgive me, <span class="friend-name-display text-blush-500 font-extrabold">my beloved madam</span>? 🥺
+        </p>
+      </div>
+
+      <!-- Playful Buttons Area -->
+      <div id="questionButtonsArea" class="relative w-full h-44 mt-4 flex flex-col items-center justify-center gap-3">
+        <button id="yesForgiveBtn" type="button"
+          class="btn-primary animate-pulse-soft px-7 py-3.5 rounded-2xl font-display font-bold text-lg cursor-pointer z-20 transition-transform duration-200">
+          Yes, forgiven! 💖
+        </button>
+
+        <button id="noMadBtn" type="button"
+          class="btn-secondary px-5 py-2.5 rounded-2xl font-display font-bold text-sm cursor-pointer z-10 transition-all duration-200">
+          Nope, still mad 😤
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SCREEN 3: STAGE 3 — CELEBRATION & CUTE QUOTE JAR          -->
+  <!-- ========================================================= -->
+  <section id="screenCelebrate" class="screen hidden-screen relative z-10 w-full max-w-md flex-col items-center text-center pt-12 pb-10 gap-5">
+
+    <!-- Official Peace Treaty & Forgiveness Certificate -->
+    <div id="certificateCard" class="pastel-card rounded-[2rem] p-4 sm:p-5 w-full">
+      <div class="certificate-inner rounded-[1.5rem] p-5 sm:p-6 flex flex-col items-center">
+        <div class="text-3xl mb-1">🏅💖✨</div>
+        <p class="text-[11px] font-extrabold uppercase tracking-[0.2em] text-blush-500 mb-1">
+          Official Peace Treaty
+        </p>
+        <h2 class="text-2xl font-bold text-cocoa mb-3">
+          Forgiveness Certificate
+        </h2>
+
+        <p class="text-sm text-cocoa/80 leading-relaxed mb-4">
+          This certifies that <span class="friend-name-display font-extrabold text-blush-500">my beloved madam</span> has officially forgiven
+          <span class="sender-name-display font-extrabold text-cocoa">Your Goofy Friend</span>
+          for their temporary lapse in brain cells.
+        </p>
+
+        <!-- Redeemable Treat Voucher -->
+        <div class="w-full bg-white rounded-2xl p-3.5 border-2 border-peach-200 shadow-sm mb-4">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-cocoa/60 mb-1">
+            🎟️ Official Redeemable Voucher
+          </p>
+          <p id="voucherDisplay" class="font-display font-bold text-base text-blush-500">
+            1x Ice Cream or Coffee Treat, No Expiry
+          </p>
+        </div>
+
+        <div class="w-full flex items-center justify-between text-[11px] font-bold text-cocoa/60 pt-2 border-t border-blush-100">
+          <span>Signed: <span class="sender-name-display text-cocoa">Your Goofy Friend</span></span>
+          <span id="certDate"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WhatsApp Screenshot Share & Download Actions -->
+    <div class="w-full flex flex-col gap-2.5">
+      <button id="shareWhatsAppBtn" type="button"
+        class="btn-whatsapp w-full py-3.5 px-5 rounded-2xl font-display font-bold text-base flex items-center justify-center gap-2.5 cursor-pointer">
+        <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M16.002 3.2C8.944 3.2 3.2 8.944 3.2 16.002c0 2.256.59 4.456 1.71 6.394L3.2 28.8l6.584-1.728a12.74 12.74 0 0 0 6.218 1.616h.006c7.056 0 12.792-5.744 12.792-12.802 0-3.42-1.332-6.634-3.75-9.052A12.716 12.716 0 0 0 16.002 3.2zm7.474 18.234c-.314.886-1.832 1.694-2.548 1.802-.652.098-1.478.14-2.386-.148-.55-.176-1.256-.41-2.164-.802-3.806-1.644-6.292-5.48-6.482-5.734-.19-.254-1.548-2.062-1.548-3.932 0-1.872.98-2.792 1.328-3.172.348-.38.76-.474 1.014-.474.254 0 .506.002.728.014.234.012.548-.088.858.654.314.76 1.076 2.626 1.17 2.816.096.19.16.412.032.666-.126.254-.19.412-.38.634-.19.222-.4.496-.57.666-.19.19-.388.396-.166.776.222.38.986 1.628 2.118 2.636 1.454 1.298 2.68 1.7 3.06 1.89.38.19.602.158.824-.096.222-.254.95-1.108 1.204-1.488.254-.38.506-.316.854-.19.348.126 2.214 1.044 2.594 1.234.38.19.634.286.728.444.094.158.094.918-.22 1.804z"/>
+        </svg>
+        <span>Send Screenshot via WhatsApp</span>
+      </button>
+
+      <button id="downloadCertBtn" type="button"
+        class="btn-secondary w-full py-2.5 px-4 rounded-2xl font-display font-bold text-sm cursor-pointer">
+        Download Certificate PNG ⬇️
+      </button>
+
+      <p id="shareStatusToast" class="hidden text-xs font-bold text-cocoa bg-white/85 border border-blush-200 rounded-xl px-3 py-2 shadow-sm toast-animate"></p>
+    </div>
+
+    <!-- Interactive Cute Quote Jar -->
+    <div class="pastel-card rounded-[2rem] p-6 w-full flex flex-col items-center">
+      <h3 class="font-display font-bold text-lg text-cocoa mb-1">
+        The Cute Quote Jar 🫙
+      </h3>
+      <p class="text-xs text-cocoa/65 font-semibold mb-4">
+        Tap the jar whenever you need a little smile
+      </p>
+
+      <!-- Tappable Jar Button -->
+      <button id="quoteJarBtn" type="button" aria-label="Tap for a Cute Quote"
+        class="group relative w-28 h-28 flex items-center justify-center cursor-pointer transition-transform active:scale-95 hover:scale-105 mb-4">
+        <svg viewBox="0 0 120 130" class="w-full h-full drop-shadow-md" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Jar Lid -->
+          <rect x="34" y="12" width="52" height="14" rx="5" fill="#FFB5A7" stroke="#5C4742" stroke-width="3"/>
+          <rect x="38" y="26" width="44" height="6" rx="2" fill="#FFD6BA" stroke="#5C4742" stroke-width="2.5"/>
+          <!-- Jar Body -->
+          <rect x="22" y="32" width="76" height="84" rx="22" fill="#FFFBF5" fill-opacity="0.9" stroke="#5C4742" stroke-width="3"/>
+          <!-- Glass Shine -->
+          <path d="M34 46 L34 96" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9"/>
+          <!-- Cute Hearts & Stars Inside -->
+          <text x="40" y="72" font-size="20">💖</text>
+          <text x="62" y="64" font-size="16">✨</text>
+          <text x="58" y="96" font-size="20">🌸</text>
+          <text x="36" y="100" font-size="16">💛</text>
+          <!-- Ribbon -->
+          <path d="M22 44 H98" stroke="#FB6F92" stroke-width="4"/>
+          <circle cx="60" cy="44" r="6" fill="#FB6F92"/>
+        </svg>
+      </button>
+
+      <!-- Quote Display Card -->
+      <div id="jarQuoteBox" class="w-full min-h-[76px] flex items-center justify-center bg-lavender-100/80 rounded-2xl p-4 border border-lavender-200 mb-3">
+        <p id="jarQuoteText" class="text-sm font-bold text-cocoa leading-relaxed">
+          "A good friend knows all your best stories; a best friend lived them with you."
+        </p>
+      </div>
+
+      <button id="nextQuoteBtn" type="button"
+        class="text-xs font-extrabold text-blush-500 hover:text-blush-400 underline underline-offset-4 cursor-pointer">
+        Tap for another cute quote ✨
+      </button>
+    </div>
+
+    <!-- Play Again Button -->
+    <button id="playAgainBtn" type="button"
+      class="btn-secondary w-full py-3.5 px-6 rounded-2xl font-display font-bold text-base cursor-pointer">
+      Play Again 🔄
+    </button>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- SENDER'S "QR & CUSTOMIZE" MODAL                           -->
+  <!-- ========================================================= -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/40 backdrop-blur-sm p-4 overflow-y-auto">
+    <div class="pastel-card rounded-[2rem] p-6 w-full max-w-md my-auto relative bg-cream">
+      <!-- Close Button -->
+      <button id="closeCustomizeBtn" type="button" aria-label="Close"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blush-100 text-blush-500 font-bold flex items-center justify-center hover:bg-blush-200 transition cursor-pointer">
+        ✕
+      </button>
+
+      <h2 class="font-display font-bold text-2xl text-cocoa mb-1">
+        Customize &amp; QR Code 📱
+      </h2>
+      <p class="text-xs text-cocoa/70 font-semibold mb-4">
+        Personalize this peace offering and generate a scannable QR code for your friend!
+      </p>
+
+      <div class="space-y-3 text-left">
+        <div>
+          <label for="inputTo" class="block text-xs font-extrabold text-cocoa/80 mb-1">Friend's Name</label>
+          <input id="inputTo" type="text" placeholder="e.g., Maya"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blush-100 focus:border-blush-400 focus:outline-none text-sm font-bold text-cocoa" />
+        </div>
+
+        <div>
+          <label for="inputFrom" class="block text-xs font-extrabold text-cocoa/80 mb-1">Your Name</label>
+          <input id="inputFrom" type="text" placeholder="e.g., Alex"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blush-100 focus:border-blush-400 focus:outline-none text-sm font-bold text-cocoa" />
+        </div>
+
+        <div>
+          <label for="inputTreat" class="block text-xs font-extrabold text-cocoa/80 mb-1">Treat Voucher Text</label>
+          <input id="inputTreat" type="text" placeholder="1x Ice Cream or Coffee Treat, No Expiry"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blush-100 focus:border-blush-400 focus:outline-none text-sm font-bold text-cocoa" />
+        </div>
+
+        <div>
+          <label for="inputPhone" class="block text-xs font-extrabold text-cocoa/80 mb-1">
+            Your WhatsApp Number <span class="font-normal text-cocoa/50">(optional, with country code)</span>
+          </label>
+          <input id="inputPhone" type="tel" placeholder="e.g., 919876543210"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border-2 border-blush-100 focus:border-blush-400 focus:outline-none text-sm font-bold text-cocoa" />
+        </div>
+
+        <div>
+          <label for="inputBaseUrl" class="block text-xs font-extrabold text-cocoa/80 mb-1">
+            Hosted Page URL <span class="font-normal text-cocoa/50">(optional, if hosted elsewhere)</span>
+          </label>
+          <input id="inputBaseUrl" type="url" placeholder="https://your-site.com/peace_offering.html"
+            class="w-full px-3.5 py-2 rounded-xl bg-white border-2 border-lavender-200 focus:border-blush-400 focus:outline-none text-xs font-semibold text-cocoa" />
+        </div>
+      </div>
+
+      <!-- Live QR Code Preview -->
+      <div class="mt-5 p-4 rounded-2xl bg-blush-50 border border-blush-100 flex flex-col items-center">
+        <div id="qrCodeContainer" class="mb-3"></div>
+        <p id="generatedUrlPreview" class="text-[10px] text-cocoa/60 break-all text-center max-w-full px-2 mb-3 font-mono"></p>
+
+        <div class="flex gap-2.5 w-full">
+          <button id="copyLinkBtn" type="button"
+            class="btn-secondary flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs cursor-pointer">
+            Copy Link 🔗
+          </button>
+          <button id="downloadQrBtn" type="button"
+            class="btn-primary flex-1 py-2.5 px-3 rounded-xl font-display font-bold text-xs cursor-pointer">
+            Download QR PNG ⬇️
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /********************************************************************
+     * 1. STATE & PERSONALIZATION (URL QUERY PARAMS)
+     ********************************************************************/
+    const DEFAULT_STATE = {
+      to: 'my beloved madam',
+      from: 'Your Goofy Friend',
+      treat: '1x Ice Cream or Coffee Treat, No Expiry',
+      phone: '',
+    };
+
+    const appState = {
+      to: DEFAULT_STATE.to,
+      from: DEFAULT_STATE.from,
+      treat: DEFAULT_STATE.treat,
+      phone: DEFAULT_STATE.phone,
+      isMuted: false,
+      poppedCount: 0,
+      targetPops: 10,
+      noClickCount: 0,
+      currentQuoteIndex: 0,
+      bubbleInterval: null,
+      animationFrameId: null,
+      confettiActive: false,
+      confettiParticles: [],
+    };
+
+    const APOLOGY_QUOTES = [
+      "I'm 100% sorry and 200% grateful you put up with me! 🫧",
+      "My brain briefly went on airplane mode. I'm really sorry! ✈️",
+      "Official statement: You were right, I was being goofy. 🥺",
+      "Sending a thousand tiny sorrys and one giant hug! 🫂",
+      "Life is way brighter when you're smiling at me, not mad at me. ✨",
+      "I promise to do better (and bring snacks as proof). 🍪",
+      "Even when I mess up, you're still my favorite person to talk to. 💖",
+      "Error 404: My common sense was temporarily not found. Sorry! 🧸",
+      "You deserve all the patience, kindness, and good vibes today. 🌸",
+      "Last sorry popped! Ready for the big question? 🎉"
+    ];
+
+    const CUTE_QUOTES = [
+      "A good friend knows all your best stories; a best friend lived them with you.",
+      "You're the kind of person who makes ordinary days feel like little celebrations. ✨",
+      "Thank you for always being effortlessly iconic and endlessly kind. 💖",
+      "If friendship were a superpower, you'd be the undefeated champion. 🏆",
+      "No matter how messy a day gets, talking to you always makes it lighter. 🌸",
+      "Here's your reminder: you are appreciated way more than words can say! 💌",
+      "Real friends forgive the silly mistakes and laugh about them later. 🧸",
+      "You're basically human sunshine with really great taste. ☀️",
+      "Some people arrive and make such a beautiful impact on your life you can barely remember what life was like without them.",
+      "Side by side or miles apart, you're always right at the top of my favorite-people list. 🌷",
+      "Warning: Being this awesome may cause endless appreciation from your friends. 💫",
+      "Thank you for being you—the world is genuinely softer and happier with you in it. 💛"
+    ];
+
+    const DODGE_MESSAGES = [
+      "Nope, still mad 😤",
+      "Are you sure? 🥺",
+      "Pretty please? 🧸",
+      "What about ice cream? 🍦",
+      "Don't click meee! 🙈",
+      "Okay, nice try! 😂",
+      "Just tap Yes! 💖"
+    ];
+
+    const BUBBLE_COLORS = [
+      'radial-gradient(circle at 30% 30%, #FFF5F7, #FFC2D4)',
+      'radial-gradient(circle at 30% 30%, #FFFBF5, #FFD6BA)',
+      'radial-gradient(circle at 30% 30%, #FFFFFF, #E2D6FF)',
+      'radial-gradient(circle at 30% 30%, #FFF0F5, #FFB5A7)'
+    ];
+
+    const BUBBLE_ICONS = ['💌', '🥺', '💖', '🧸', '🌸', '✨', '🫧', '🍪'];
+
+    /********************************************************************
+     * 2. DOM REFERENCES
+     ********************************************************************/
+    const screens = {
+      welcome: document.getElementById('screenWelcome'),
+      game: document.getElementById('screenGame'),
+      question: document.getElementById('screenQuestion'),
+      celebrate: document.getElementById('screenCelebrate'),
+    };
+
+    const muteBtn = document.getElementById('muteBtn');
+    const muteIcon = document.getElementById('muteIcon');
+    const muteLabel = document.getElementById('muteLabel');
+    const openCustomizeBtn = document.getElementById('openCustomizeBtn');
+    const startGameBtn = document.getElementById('startGameBtn');
+
+    const meterPercent = document.getElementById('meterPercent');
+    const meterFill = document.getElementById('meterFill');
+    const quoteToastText = document.getElementById('quoteToastText');
+    const quoteToastBox = document.getElementById('quoteToastBox');
+    const bubbleArena = document.getElementById('bubbleArena');
+    const arenaHint = document.getElementById('arenaHint');
+
+    const questionButtonsArea = document.getElementById('questionButtonsArea');
+    const yesForgiveBtn = document.getElementById('yesForgiveBtn');
+    const noMadBtn = document.getElementById('noMadBtn');
+
+    const certificateCard = document.getElementById('certificateCard');
+    const voucherDisplay = document.getElementById('voucherDisplay');
+    const certDate = document.getElementById('certDate');
+    const shareWhatsAppBtn = document.getElementById('shareWhatsAppBtn');
+    const downloadCertBtn = document.getElementById('downloadCertBtn');
+    const shareStatusToast = document.getElementById('shareStatusToast');
+
+    const quoteJarBtn = document.getElementById('quoteJarBtn');
+    const jarQuoteText = document.getElementById('jarQuoteText');
+    const jarQuoteBox = document.getElementById('jarQuoteBox');
+    const nextQuoteBtn = document.getElementById('nextQuoteBtn');
+    const playAgainBtn = document.getElementById('playAgainBtn');
+
+    const customizeModal = document.getElementById('customizeModal');
+    const closeCustomizeBtn = document.getElementById('closeCustomizeBtn');
+    const inputTo = document.getElementById('inputTo');
+    const inputFrom = document.getElementById('inputFrom');
+    const inputTreat = document.getElementById('inputTreat');
+    const inputPhone = document.getElementById('inputPhone');
+    const inputBaseUrl = document.getElementById('inputBaseUrl');
+    const qrCodeContainer = document.getElementById('qrCodeContainer');
+    const generatedUrlPreview = document.getElementById('generatedUrlPreview');
+    const copyLinkBtn = document.getElementById('copyLinkBtn');
+    const downloadQrBtn = document.getElementById('downloadQrBtn');
+
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+
+    /********************************************************************
+     * 3. WEB AUDIO SYNTHESIZER (NO EXTERNAL SOUND FILES)
+     ********************************************************************/
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.12, delay = 0) {
+      if (appState.isMuted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const startTime = ctx.currentTime + delay;
+
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, startTime);
+        gain.gain.setValueAtTime(0.001, startTime);
+        gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.02);
+      } catch (err) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    function playPopSound(step) {
+      const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.0, 987.77, 1046.5];
+      const note = notes[step % notes.length];
+      playTone(note, 0.16, 'sine', 0.14);
+      playTone(note * 1.5, 0.1, 'triangle', 0.06, 0.03);
+    }
+
+    function playBoingSound() {
+      playTone(300, 0.09, 'triangle', 0.1);
+      playTone(220, 0.12, 'triangle', 0.08, 0.06);
+    }
+
+    function playCelebrationChime() {
+      const melody = [523.25, 659.25, 783.99, 1046.5, 1318.5];
+      melody.forEach((freq, idx) => {
+        playTone(freq, 0.25, 'sine', 0.12, idx * 0.08);
+      });
+    }
+
+    /********************************************************************
+     * 4. PERSONALIZATION & SCREEN NAVIGATION
+     ********************************************************************/
+    function loadParamsFromUrl() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        appState.to = (params.get('to') || DEFAULT_STATE.to).trim() || DEFAULT_STATE.to;
+        appState.from = (params.get('from') || DEFAULT_STATE.from).trim() || DEFAULT_STATE.from;
+        appState.treat = (params.get('treat') || DEFAULT_STATE.treat).trim() || DEFAULT_STATE.treat;
+        appState.phone = (params.get('phone') || DEFAULT_STATE.phone).replace(/[^\d]/g, '');
+      } catch (err) {
+        // Fallback to defaults
+      }
+      applyPersonalization();
+    }
+
+    function applyPersonalization() {
+      document.querySelectorAll('.friend-name-display').forEach(el => {
+        el.textContent = appState.to;
+      });
+      document.querySelectorAll('.sender-name-display').forEach(el => {
+        el.textContent = appState.from;
+      });
+      voucherDisplay.textContent = appState.treat;
+
+      const today = new Date();
+      certDate.textContent = today.toLocaleDateString(undefined, {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric'
+      });
+    }
+
+    function showScreen(targetKey) {
+      Object.entries(screens).forEach(([key, el]) => {
+        if (key === targetKey) {
+          el.classList.remove('hidden-screen');
+          el.classList.add('active-screen');
+        } else {
+          el.classList.remove('active-screen');
+          el.classList.add('hidden-screen');
+        }
+      });
+
+      // Only show QR & Customize button on Welcome screen for a clean experience
+      openCustomizeBtn.style.display = targetKey === 'welcome' ? 'flex' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /********************************************************************
+     * 5. STAGE 1: POP THE SORRYS MINI-GAME
+     ********************************************************************/
+    function startBubbleGame() {
+      appState.poppedCount = 0;
+      updateMeter();
+      bubbleArena.querySelectorAll('.sorry-bubble, .particle').forEach(n => n.remove());
+      arenaHint.style.opacity = '1';
+      quoteToastText.textContent = 'Tap the floating bubbles to pop my sorrys! 🫧';
+
+      showScreen('game');
+      stopBubbleSpawner();
+
+      // Spawn a few immediately so the arena feels lively right away
+      spawnBubble();
+      setTimeout(spawnBubble, 350);
+      setTimeout(spawnBubble, 700);
+
+      appState.bubbleInterval = setInterval(() => {
+        if (bubbleArena.querySelectorAll('.sorry-bubble').length < 9) {
+          spawnBubble();
+        }
+      }, 650);
+    }
+
+    function stopBubbleSpawner() {
+      if (appState.bubbleInterval) {
+        clearInterval(appState.bubbleInterval);
+        appState.bubbleInterval = null;
+      }
+    }
+
+    function updateMeter() {
+      const pct = Math.min(100, Math.round((appState.poppedCount / appState.targetPops) * 100));
+      meterPercent.textContent = `${pct}%`;
+      meterFill.style.width = `${pct}%`;
+    }
+
+    function spawnBubble() {
+      const arenaWidth = bubbleArena.clientWidth || 320;
+      const arenaHeight = bubbleArena.clientHeight || 420;
+      const size = Math.floor(62 + Math.random() * 24);
+      const leftPx = Math.max(10, Math.random() * (arenaWidth - size - 20));
+      const duration = 4200 + Math.random() * 2400;
+      const drift = (Math.random() - 0.5) * 44;
+
+      const bubble = document.createElement('button');
+      bubble.type = 'button';
+      bubble.className = 'sorry-bubble';
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${leftPx}px`;
+      bubble.style.background = BUBBLE_COLORS[Math.floor(Math.random() * BUBBLE_COLORS.length)];
+      bubble.setAttribute('aria-label', 'Pop Sorry Bubble');
+
+      const icon = BUBBLE_ICONS[Math.floor(Math.random() * BUBBLE_ICONS.length)];
+      bubble.innerHTML = `<span class="text-2xl pointer-events-none">${icon}</span>`;
+
+      bubbleArena.appendChild(bubble);
+
+      // Animate upward float using Web Animations API with safe fallback
+      let anim = null;
+      if (bubble.animate) {
+        anim = bubble.animate(
+          [
+            { transform: 'translate(0px, 0px) scale(0.9)', opacity: 0.95 },
+            { transform: `translate(${drift}px, -${arenaHeight + 130}px) scale(1.04)`, opacity: 0.95 }
+          ],
+          { duration, easing: 'linear', fill: 'forwards' }
+        );
+        anim.onfinish = () => bubble.remove();
+      } else {
+        bubble.style.transition = `transform ${duration}ms linear`;
+        requestAnimationFrame(() => {
+          bubble.style.transform = `translate(${drift}px, -${arenaHeight + 130}px)`;
+        });
+        setTimeout(() => bubble.remove(), duration);
+      }
+
+      const handlePop = (e) => {
+        e.preventDefault();
+        if (bubble.dataset.popped === '1') return;
+        bubble.dataset.popped = '1';
+
+        const rect = bubble.getBoundingClientRect();
+        const arenaRect = bubbleArena.getBoundingClientRect();
+        const cx = rect.left - arenaRect.left + rect.width / 2;
+        const cy = rect.top - arenaRect.top + rect.height / 2;
+
+        if (anim) anim.cancel();
+        bubble.remove();
+        createPopParticles(cx, cy);
+
+        arenaHint.style.opacity = '0';
+        appState.poppedCount = Math.min(appState.targetPops, appState.poppedCount + 1);
+        playPopSound(appState.poppedCount);
+        updateMeter();
+
+        // Update rotating apology quote
+        const quote = APOLOGY_QUOTES[(appState.poppedCount - 1) % APOLOGY_QUOTES.length];
+        quoteToastText.textContent = quote;
+        quoteToastBox.classList.remove('toast-animate');
+        void quoteToastBox.offsetWidth;
+        quoteToastBox.classList.add('toast-animate');
+
+        if (appState.poppedCount >= appState.targetPops) {
+          stopBubbleSpawner();
+          playCelebrationChime();
+          setTimeout(() => {
+            resetQuestionStage();
+            showScreen('question');
+          }, 700);
+        }
+      };
+
+      bubble.addEventListener('pointerdown', handlePop);
+    }
+
+    function createPopParticles(x, y) {
+      const emojis = ['💖', '✨', '🌸', '🫧'];
+      for (let i = 0; i < 6; i++) {
+        const p = document.createElement('span');
+        p.className = 'particle text-base';
+        p.textContent = emojis[i % emojis.length];
+        const angle = (Math.PI * 2 * i) / 6 + (Math.random() - 0.5) * 0.4;
+        const dist = 32 + Math.random() * 28;
+        p.style.left = `${x - 8}px`;
+        p.style.top = `${y - 8}px`;
+        p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+        bubbleArena.appendChild(p);
+        setTimeout(() => p.remove(), 600);
+      }
+    }
+
+    /********************************************************************
+     * 6. STAGE 2: PLAYFUL "WILL YOU FORGIVE ME?" DODGING BUTTON
+     ********************************************************************/
+    function resetQuestionStage() {
+      appState.noClickCount = 0;
+      yesForgiveBtn.style.transform = 'scale(1)';
+      if (noMadBtn.parentElement !== questionButtonsArea) {
+        questionButtonsArea.appendChild(noMadBtn);
+      }
+      noMadBtn.textContent = DODGE_MESSAGES[0];
+      noMadBtn.style.position = 'relative';
+      noMadBtn.style.left = 'auto';
+      noMadBtn.style.top = 'auto';
+      noMadBtn.style.zIndex = '';
+      noMadBtn.style.margin = '';
+    }
+
+    function dodgeNoButton(e) {
+      if (e) e.preventDefault();
+      playBoingSound();
+      appState.noClickCount += 1;
+
+      // Grow the "Yes" button playfully
+      const yesScale = Math.min(1.42, 1 + appState.noClickCount * 0.08);
+      yesForgiveBtn.style.transform = `scale(${yesScale})`;
+
+      const currentRect = noMadBtn.getBoundingClientRect();
+      const wasInCard = noMadBtn.parentElement !== document.body;
+
+      // Change label on "Nope" button before measuring its size
+      const msg = DODGE_MESSAGES[Math.min(appState.noClickCount, DODGE_MESSAGES.length - 1)];
+      noMadBtn.textContent = msg;
+
+      // Detach to document.body so it can roam freely across the entire viewport
+      if (wasInCard) {
+        document.body.appendChild(noMadBtn);
+        noMadBtn.style.position = 'fixed';
+        noMadBtn.style.left = `${currentRect.left}px`;
+        noMadBtn.style.top = `${currentRect.top}px`;
+        noMadBtn.style.zIndex = '45';
+        noMadBtn.style.margin = '0';
+      }
+
+      const padding = 16;
+      const topPadding = 64; // Keep clear of the top sound button
+      const btnWidth = noMadBtn.offsetWidth || 150;
+      const btnHeight = noMadBtn.offsetHeight || 44;
+
+      const minX = padding;
+      const maxX = Math.max(minX, window.innerWidth - btnWidth - padding);
+      const minY = topPadding;
+      const maxY = Math.max(minY, window.innerHeight - btnHeight - padding);
+
+      const yesRect = yesForgiveBtn.getBoundingClientRect();
+      let randX = minX;
+      let randY = minY;
+
+      // Pick a random spot anywhere on screen that avoids the Yes button and jumps far enough
+      for (let attempt = 0; attempt < 12; attempt++) {
+        const candidateX = Math.floor(minX + Math.random() * (maxX - minX));
+        const candidateY = Math.floor(minY + Math.random() * (maxY - minY));
+
+        const overlapsYes =
+          candidateX < yesRect.right + 12 &&
+          candidateX + btnWidth > yesRect.left - 12 &&
+          candidateY < yesRect.bottom + 12 &&
+          candidateY + btnHeight > yesRect.top - 12;
+
+        const distFromCurrent = Math.hypot(
+          candidateX - currentRect.left,
+          candidateY - currentRect.top
+        );
+
+        randX = candidateX;
+        randY = candidateY;
+        if (!overlapsYes && distFromCurrent > 90) break;
+      }
+
+      const moveButton = () => {
+        noMadBtn.style.left = `${randX}px`;
+        noMadBtn.style.top = `${randY}px`;
+      };
+
+      if (wasInCard) {
+        requestAnimationFrame(moveButton);
+      } else {
+        moveButton();
+      }
+    }
+
+    noMadBtn.addEventListener('pointerdown', dodgeNoButton);
+    noMadBtn.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(pointer: fine)').matches) {
+        dodgeNoButton();
+      }
+    });
+
+    yesForgiveBtn.addEventListener('click', () => {
+      resetQuestionStage();
+      playCelebrationChime();
+      showScreen('celebrate');
+      startConfetti();
+    });
+
+    /********************************************************************
+     * 7. STAGE 3: CONFETTI, CUTE QUOTE JAR & CERTIFICATE SHARE
+     ********************************************************************/
+    function resizeConfettiCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    function startConfetti() {
+      resizeConfettiCanvas();
+      appState.confettiActive = true;
+      const colors = ['#FB6F92', '#FF94B2', '#FFD6BA', '#C8B6FF', '#FFE4EC', '#FDE047'];
+      appState.confettiParticles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * confettiCanvas.width,
+        y: -20 - Math.random() * confettiCanvas.height * 0.6,
+        w: 7 + Math.random() * 6,
+        h: 10 + Math.random() * 8,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 2.4,
+        vy: 2.2 + Math.random() * 3.2,
+        rot: Math.random() * Math.PI * 2,
+        vRot: (Math.random() - 0.5) * 0.14,
+      }));
+
+      if (appState.animationFrameId) cancelAnimationFrame(appState.animationFrameId);
+      renderConfetti();
+
+      // Gently stop spawning after 5 seconds
+      setTimeout(() => {
+        appState.confettiActive = false;
+      }, 5000);
+    }
+
+    function renderConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let stillVisible = false;
+
+      for (const p of appState.confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vRot;
+
+        if (p.y > confettiCanvas.height + 20) {
+          if (appState.confettiActive) {
+            p.y = -15;
+            p.x = Math.random() * confettiCanvas.width;
+          } else {
+            continue;
+          }
+        }
+        stillVisible = true;
+        confettiCtx.save();
+        confettiCtx.translate(p.x, p.y);
+        confettiCtx.rotate(p.rot);
+        confettiCtx.fillStyle = p.color;
+        confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        confettiCtx.restore();
+      }
+
+      if (stillVisible) {
+        appState.animationFrameId = requestAnimationFrame(renderConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    function showNextJarQuote() {
+      playPopSound(appState.currentQuoteIndex + 2);
+      appState.currentQuoteIndex = (appState.currentQuoteIndex + 1) % CUTE_QUOTES.length;
+      jarQuoteText.textContent = `"${CUTE_QUOTES[appState.currentQuoteIndex]}"`;
+      jarQuoteBox.classList.remove('toast-animate');
+      void jarQuoteBox.offsetWidth;
+      jarQuoteBox.classList.add('toast-animate');
+    }
+
+    quoteJarBtn.addEventListener('click', showNextJarQuote);
+    nextQuoteBtn.addEventListener('click', showNextJarQuote);
+
+    function showShareToast(message) {
+      shareStatusToast.textContent = message;
+      shareStatusToast.classList.remove('hidden');
+      shareStatusToast.classList.remove('toast-animate');
+      void shareStatusToast.offsetWidth;
+      shareStatusToast.classList.add('toast-animate');
+    }
+
+    // Fallback pure-Canvas certificate renderer if html2canvas fails
+    function renderCertificateFallbackCanvas() {
+      const c = document.createElement('canvas');
+      c.width = 900;
+      c.height = 680;
+      const ctx = c.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 900, 680);
+      grad.addColorStop(0, '#FFFBF5');
+      grad.addColorStop(1, '#FFE4EC');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, c.width, c.height);
+
+      ctx.strokeStyle = '#FF94B2';
+      ctx.lineWidth = 6;
+      ctx.setLineDash([14, 10]);
+      ctx.strokeRect(36, 36, c.width - 72, c.height - 72);
+      ctx.setLineDash([]);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#E84A7F';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText('OFFICIAL PEACE TREATY', 450, 120);
+
+      ctx.fillStyle = '#5C4742';
+      ctx.font = 'bold 46px sans-serif';
+      ctx.fillText('Forgiveness Certificate', 450, 185);
+
+      ctx.font = '26px sans-serif';
+      ctx.fillText(`Awarded by ${appState.to}`, 450, 270);
+      ctx.fillText(`to ${appState.from}`, 450, 315);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(110, 380, 680, 110);
+      ctx.strokeStyle = '#FFD6BA';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(110, 380, 680, 110);
+
+      ctx.fillStyle = '#E84A7F';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(appState.treat, 450, 445);
+
+      ctx.fillStyle = '#5C4742';
+      ctx.font = '20px sans-serif';
+      ctx.fillText(`Signed: ${appState.from}  •  ${certDate.textContent}`, 450, 580);
+      return c;
+    }
+
+    async function captureCertificateCanvas() {
+      try {
+        if (typeof html2canvas === 'function') {
+          return await html2canvas(certificateCard, {
+            scale: 2,
+            backgroundColor: '#FFF5F7',
+            useCORS: true,
+          });
+        }
+      } catch (err) {
+        // Fallback below
+      }
+      return renderCertificateFallbackCanvas();
+    }
+
+    function triggerCanvasDownload(canvas, filename) {
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    downloadCertBtn.addEventListener('click', async () => {
+      try {
+        downloadCertBtn.disabled = true;
+        const canvas = await captureCertificateCanvas();
+        triggerCanvasDownload(canvas, 'forgiveness-certificate.png');
+        showShareToast('Certificate saved as PNG! 💖');
+      } catch (err) {
+        showShareToast('Could not save image. Please take a quick screenshot!');
+      } finally {
+        downloadCertBtn.disabled = false;
+      }
+    });
+
+    shareWhatsAppBtn.addEventListener('click', async () => {
+      const message = `Official Forgiveness Certificate! 💖 ${appState.to} has officially forgiven ${appState.from} — Voucher unlocked: ${appState.treat}`;
+      const cleanPhone = (appState.phone || '').replace(/[^\d]/g, '');
+      const waUrl = cleanPhone
+        ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`
+        : `https://wa.me/?text=${encodeURIComponent(message)}`;
+
+      try {
+        shareWhatsAppBtn.disabled = true;
+        const canvas = await captureCertificateCanvas();
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+        if (blob && navigator.canShare) {
+          const file = new File([blob], 'forgiveness-certificate.png', { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({
+              title: 'Official Forgiveness Certificate 💖',
+              text: message,
+              files: [file],
+            });
+            showShareToast('Shared! Thanks for forgiving me 💖');
+            return;
+          }
+        }
+
+        // Fallback: save PNG and open WhatsApp with pre-filled message
+        triggerCanvasDownload(canvas, 'forgiveness-certificate.png');
+        showShareToast('Certificate saved! Attach it in WhatsApp 💚');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        // If user cancelled Web Share, just keep quiet; otherwise open WhatsApp
+        if (err && err.name !== 'AbortError') {
+          window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+      } finally {
+        shareWhatsAppBtn.disabled = false;
+      }
+    });
+
+    playAgainBtn.addEventListener('click', () => {
+      appState.confettiActive = false;
+      showScreen('welcome');
+    });
+
+    /********************************************************************
+     * 8. QR CODE & CUSTOMIZER MODAL
+     ********************************************************************/
+    function buildShareUrl() {
+      const customBase = inputBaseUrl.value.trim();
+      let base = customBase || `${window.location.origin}${window.location.pathname}`;
+      // Remove any existing query string from base
+      base = base.split('?')[0];
+
+      const params = new URLSearchParams();
+      const toVal = inputTo.value.trim() || DEFAULT_STATE.to;
+      const fromVal = inputFrom.value.trim() || DEFAULT_STATE.from;
+      const treatVal = inputTreat.value.trim() || DEFAULT_STATE.treat;
+      const phoneVal = inputPhone.value.replace(/[^\d]/g, '');
+
+      params.set('to', toVal);
+      params.set('from', fromVal);
+      params.set('treat', treatVal);
+      if (phoneVal) params.set('phone', phoneVal);
+
+      return `${base}?${params.toString()}`;
+    }
+
+    function updateCustomizerAndQr() {
+      appState.to = inputTo.value.trim() || DEFAULT_STATE.to;
+      appState.from = inputFrom.value.trim() || DEFAULT_STATE.from;
+      appState.treat = inputTreat.value.trim() || DEFAULT_STATE.treat;
+      appState.phone = inputPhone.value.replace(/[^\d]/g, '');
+      applyPersonalization();
+
+      const fullUrl = buildShareUrl();
+      generatedUrlPreview.textContent = fullUrl;
+
+      qrCodeContainer.innerHTML = '';
+      try {
+        if (typeof QRCode === 'function') {
+          new QRCode(qrCodeContainer, {
+            text: fullUrl,
+            width: 176,
+            height: 176,
+            colorDark: '#5C4742',
+            colorLight: '#FFFFFF',
+            correctLevel: QRCode.CorrectLevel.M,
+          });
+        } else {
+          qrCodeContainer.textContent = 'QR library loading...';
+        }
+      } catch (err) {
+        qrCodeContainer.textContent = 'Unable to generate QR code.';
+      }
+    }
+
+    function openCustomizer() {
+      inputTo.value = appState.to;
+      inputFrom.value = appState.from;
+      inputTreat.value = appState.treat;
+      inputPhone.value = appState.phone;
+      customizeModal.classList.remove('hidden');
+      customizeModal.classList.add('flex');
+      updateCustomizerAndQr();
+    }
+
+    function closeCustomizer() {
+      customizeModal.classList.add('hidden');
+      customizeModal.classList.remove('flex');
+    }
+
+    openCustomizeBtn.addEventListener('click', openCustomizer);
+    closeCustomizeBtn.addEventListener('click', closeCustomizer);
+    customizeModal.addEventListener('click', (e) => {
+      if (e.target === customizeModal) closeCustomizer();
+    });
+
+    [inputTo, inputFrom, inputTreat, inputPhone, inputBaseUrl].forEach(input => {
+      input.addEventListener('input', updateCustomizerAndQr);
+    });
+
+    copyLinkBtn.addEventListener('click', () => {
+      const url = buildShareUrl();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = url;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        copyLinkBtn.textContent = 'Copied! ✅';
+      } catch (err) {
+        copyLinkBtn.textContent = 'Copy Failed';
+      }
+      tempInput.remove();
+      setTimeout(() => {
+        copyLinkBtn.textContent = 'Copy Link 🔗';
+      }, 1800);
+    });
+
+    downloadQrBtn.addEventListener('click', () => {
+      const canvas = qrCodeContainer.querySelector('canvas');
+      const img = qrCodeContainer.querySelector('img');
+      if (canvas) {
+        triggerCanvasDownload(canvas, 'peace-offering-qr.png');
+      } else if (img && img.src) {
+        const link = document.createElement('a');
+        link.download = 'peace-offering-qr.png';
+        link.href = img.src;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    });
+
+    /********************************************************************
+     * 9. SOUND TOGGLE & INITIALIZATION
+     ********************************************************************/
+    muteBtn.addEventListener('click', () => {
+      appState.isMuted = !appState.isMuted;
+      muteIcon.textContent = appState.isMuted ? '🔇' : '🔊';
+      muteLabel.textContent = appState.isMuted ? 'Muted' : 'Sound On';
+      if (!appState.isMuted) playTone(659.25, 0.1, 'sine', 0.1);
+    });
+
+    startGameBtn.addEventListener('click', () => {
+      playPopSound(1);
+      startBubbleGame();
+    });
+
+    window.addEventListener('resize', resizeConfettiCanvas);
+    window.addEventListener('load', () => {
+      resizeConfettiCanvas();
+      loadParamsFromUrl();
+    });
+  </script>
+</body>
+</html>
